@@ -78,7 +78,7 @@ VideoGeneratorWorkflow/
 - [x] Create the complete folder structure as shown above in the project root
 - [x] Install Docker and Docker Compose on development machine
 - [x] Initialize each service with `uv init` in their respective directories
-- [ ] Configure Git hooks for code formatting (black, ruff, isort)
+- [x] Configure Git hooks for code formatting (black, ruff, isort)
 - [x] Set up VS Code workspace with recommended extensions
 
 ### Core Infrastructure Services  
@@ -86,7 +86,7 @@ VideoGeneratorWorkflow/
 - [x] **Redis** - Set up Redis container for caching and session management
 - [x] **PostgreSQL** - Set up database container with initial schema
 - [x] **MinIO** - Set up object storage container for file management
-- [ ] **Nginx** - Configure reverse proxy and load balancer
+- [x] **Nginx** - Configure reverse proxy and load balancer
 - [x] Test all infrastructure services are running and accessible
 
 ---

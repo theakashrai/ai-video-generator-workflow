@@ -108,12 +108,15 @@ celerybeat.pid
 
 # Environments
 .env
-.venv
+.env.*
+.venv/
 env/
 venv/
 ENV/
 env.bak/
 venv.bak/
+**/.venv/
+**/venv/
 
 # Spyder project settings
 .spyderproject
@@ -135,6 +138,13 @@ dmypy.json
 
 # Poetry
 poetry.lock
+**/.venv/
+
+# UV lock files (keep uv.lock for reproducible builds)
+# uv.lock
+
+# But ignore venv lock files
+**/.venv/.lock
 
 # Pre-commit
 .pre-commit-config.yaml.bak
@@ -357,6 +367,12 @@ temp/
 # PROJECT-SPECIFIC
 # =============================================================================
 
+# Virtual environments (additional patterns)
+**/.venv/
+**/venv/
+.venv
+venv
+
 # Model cache directories
 models/
 cache/
@@ -429,6 +445,19 @@ TODO.md
 scratch.py
 test_script.py
 debug.py
+
+# Additional safety patterns for sensitive files
+*.private
+*.secret
+*.key
+!public.key
+credentials.*
+auth_tokens.*
+api_keys.*
+
+# Task runner outputs
+.task/
+tasks.json.bak
 
 # Experimental features
 experiments/

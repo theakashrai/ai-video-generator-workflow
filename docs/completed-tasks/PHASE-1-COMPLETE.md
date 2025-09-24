@@ -4,6 +4,8 @@
 
 Phase 1 of the AI Video Generation microservices system has been successfully implemented according to the BUILD-CHECKLIST.md specifications. This provides a solid foundation for future development phases.
 
+**Note**: This implementation focuses on development-ready infrastructure. Some components (like Nginx) are configured but not running in Phase 1 since microservices run locally during development.
+
 ## What Was Implemented
 
 ### ✅ Project Structure

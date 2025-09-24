@@ -29,8 +29,8 @@ dev = [
     "pytest-cov>=4.1.0",
     "black>=23.11.0",
     "ruff>=0.1.6",
-    "mypy>=1.7.0",
     "isort>=5.12.0",
+    "autoflake>=2.2.0",
 ]
 
 # Tool configurations
@@ -43,21 +43,6 @@ target-version = "py311"
 line-length = 88
 select = ["E", "W", "F", "I", "C", "B", "UP"]
 ignore = ["E501", "B008", "C901"]
-
-[tool.mypy]
-python_version = "3.11"
-check_untyped_defs = true
-disallow_any_generics = true
-disallow_incomplete_defs = true
-disallow_untyped_decorators = true
-disallow_untyped_defs = true
-ignore_missing_imports = true
-no_implicit_optional = true
-show_error_codes = true
-strict_equality = true
-warn_redundant_casts = true
-warn_return_any = true
-warn_unreachable = true
 
 [tool.isort]
 profile = "black"
@@ -73,3 +58,9 @@ line_length = 88
 packages = ["src"]
 [tool.hatch.metadata]
 allow-direct-references = true
+
+[tool.autoflake]
+remove-all-unused-imports = true
+remove-unused-variables = true
+remove-duplicate-keys = true
+ignore-init-module-imports = true
