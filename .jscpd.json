@@ -7,7 +7,9 @@
     "**/.git/**",
     "**/htmlcov/**",
     "**/coverage.xml",
-    "**/*.pyc"
+    "**/*.pyc",
+    "**/.venv/**",
+    "**/venv/**"
   ],
   "languages": ["python"],
   "minLines": 8,

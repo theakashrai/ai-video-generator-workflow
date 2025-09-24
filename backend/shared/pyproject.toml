@@ -18,9 +18,15 @@ dependencies = [
     "pydantic>=2.5.0,<2.9.0",
     "pydantic-settings>=2.1.0,<2.6.0",
     
+    # FastAPI framework (for shared components)
+    "fastapi>=0.104.0",
+    
     # HTTP and async
     "httpx>=0.25.0",
     "aiofiles>=23.2.0",
+    
+    # System monitoring
+    "psutil>=5.9.0",
     
     # Utilities
     "python-jose[cryptography]>=3.3.0",
