@@ -17,9 +17,8 @@ dependencies = [
     # Core FastAPI
     "fastapi>=0.104.0",
     "uvicorn[standard]>=0.24.0",
-    
     # Shared components
-    "ai-video-shared @ file:///Users/akashrai/Repository/POC/AI/VideoGeneratorWorkflow/backend/shared",
+    "ai-video-shared",
 ]
 
 [project.optional-dependencies]
@@ -64,3 +63,6 @@ remove-all-unused-imports = true
 remove-unused-variables = true
 remove-duplicate-keys = true
 ignore-init-module-imports = true
+
+[tool.uv.sources]
+ai-video-shared = { path = "../../shared", editable = true }

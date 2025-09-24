@@ -73,6 +73,6 @@ remove-unused-variables = true
 remove-duplicate-keys = true
 ignore-init-module-imports = true
 
-# Package build configuration
+# Package build configuration  
 [tool.hatch.build.targets.wheel]
-packages = ["src"]
+packages = ["ai_video_shared"]

@@ -3,11 +3,11 @@ Shared health check router for all microservices.
 """
 from __future__ import annotations
 
-from typing import Dict, Any
-from datetime import datetime
 import platform
-import psutil
+from datetime import datetime
+from typing import Any, Dict
 
+import psutil
 from fastapi import APIRouter
 from pydantic import BaseModel
 

@@ -3,10 +3,11 @@ Shared FastAPI application factory for microservices.
 """
 from __future__ import annotations
 
-from typing import Dict, Any, Optional, List
+from typing import Any, Dict, List, Optional
+
+import structlog
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-import structlog
 
 logger = structlog.get_logger()
 

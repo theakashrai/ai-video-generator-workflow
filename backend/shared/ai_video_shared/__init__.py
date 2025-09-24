@@ -21,6 +21,10 @@ from .models import (
     VoiceStyle,
 )
 from .utils import ServiceClient, TimingContextManager, setup_logging
+from .app_factory import create_microservice_app
+
+# Make routers available as a submodule
+from . import routers
 
 __all__ = [
     "get_settings",
@@ -42,4 +46,6 @@ __all__ = [
     "ImageOutput",
     "AnimationOutput",
     "FinalVideoOutput",
+    "create_microservice_app",
+    "routers",
 ]
