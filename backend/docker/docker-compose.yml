@@ -1,0 +1,285 @@
+version: '3.8'
+
+services:
+  # Core Infrastructure Services
+  redis:
+    image: redis:7-alpine
+    container_name: ai-video-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  postgres:
+    image: postgres:15
+    container_name: ai-video-postgres
+    environment:
+      POSTGRES_DB: ai_video_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db.sql:/docker-entrypoint-initdb.d/init-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  minio:
+    image: minio/minio:latest
+    container_name: ai-video-minio
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  nginx:
+    image: nginx:alpine
+    container_name: ai-video-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  # AI Model Services
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ai-video-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/version"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  # Microservices (commented out for Phase 1 - run locally for development)
+  # api-gateway:
+  #   build:
+  #     context: ./services/api-gateway
+  #     dockerfile: Dockerfile
+  #   container_name: ai-video-api-gateway
+  #   ports:
+  #     - "8000:8000"
+  #   environment:
+  #     - SERVICE_NAME=api-gateway
+  #     - SERVICE_PORT=8000
+  #     - REDIS_URL=redis://redis:6379/0
+  #     - DB_URL=postgresql://postgres:password@postgres:5432/ai_video_db
+  #     - STORAGE_ENDPOINT=minio:9000
+  #   depends_on:
+  #     - redis
+  #     - postgres
+  #     - minio
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+  #     interval: 30s
+  #     timeout: 10s
+  #     retries: 3
+  #   networks:
+  #     - ai-video-network
+
+  script-service:
+    build:
+      context: ./services/script-service
+      dockerfile: Dockerfile
+    container_name: ai-video-script-service
+    ports:
+      - "8001:8001"
+    environment:
+      - SERVICE_NAME=script-service
+      - SERVICE_PORT=8001
+      - REDIS_URL=redis://redis:6379/0
+      - MODEL_OLLAMA_URL=http://ollama:11434
+    depends_on:
+      - redis
+      - ollama
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  tts-service:
+    build:
+      context: ./services/tts-service
+      dockerfile: Dockerfile
+    container_name: ai-video-tts-service
+    ports:
+      - "8002:8002"
+    environment:
+      - SERVICE_NAME=tts-service
+      - SERVICE_PORT=8002
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  image-service:
+    build:
+      context: ./services/image-service
+      dockerfile: Dockerfile
+    container_name: ai-video-image-service
+    ports:
+      - "8003:8003"
+    environment:
+      - SERVICE_NAME=image-service
+      - SERVICE_PORT=8003
+      - REDIS_URL=redis://redis:6379/0
+      - MODEL_COMFYUI_URL=http://comfyui:8188
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  animation-service:
+    build:
+      context: ./services/animation-service
+      dockerfile: Dockerfile
+    container_name: ai-video-animation-service
+    ports:
+      - "8004:8004"
+    environment:
+      - SERVICE_NAME=animation-service
+      - SERVICE_PORT=8004
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  video-service:
+    build:
+      context: ./services/video-service
+      dockerfile: Dockerfile
+    container_name: ai-video-video-service
+    ports:
+      - "8005:8005"
+    environment:
+      - SERVICE_NAME=video-service
+      - SERVICE_PORT=8005
+      - REDIS_URL=redis://redis:6379/0
+    depends_on:
+      - redis
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  model-service:
+    build:
+      context: ./services/model-service
+      dockerfile: Dockerfile
+    container_name: ai-video-model-service
+    ports:
+      - "8006:8006"
+    environment:
+      - SERVICE_NAME=model-service
+      - SERVICE_PORT=8006
+      - REDIS_URL=redis://redis:6379/0
+      - DB_URL=postgresql://postgres:password@postgres:5432/ai_video_db
+    depends_on:
+      - redis
+      - postgres
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8006/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+  storage-service:
+    build:
+      context: ./services/storage-service
+      dockerfile: Dockerfile
+    container_name: ai-video-storage-service
+    ports:
+      - "8007:8007"
+    environment:
+      - SERVICE_NAME=storage-service
+      - SERVICE_PORT=8007
+      - REDIS_URL=redis://redis:6379/0
+      - DB_URL=postgresql://postgres:password@postgres:5432/ai_video_db
+      - STORAGE_ENDPOINT=minio:9000
+    depends_on:
+      - redis
+      - postgres
+      - minio
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8007/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ai-video-network
+
+volumes:
+  redis_data:
+  postgres_data:
+  minio_data:
+  ollama_models:
+
+networks:
+  ai-video-network:
+    driver: bridge
