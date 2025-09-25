@@ -1,23 +1,64 @@
-# AI Video Generator - Microservices Architecture
+# AI Video Generator - Modular Microservices Architecture
 
 ## Executive Summary
 
-This document outlines the microservices architecture for the AI Video Generation Workflow, breaking down the monolithic approach into discrete, production-ready services that can be developed, deployed, and scaled independently.
+This document outlines the modular microservices architecture for the AI Video Generation Workflow, utilizing a single Poetry-managed virtual environment with multiple Python service modules. This approach enables code reuse, simplified dependency management, and streamlined development while maintaining service independence through containerization and docker-compose orchestration.
 
 ## Architecture Principles
 
 ### Design Philosophy
-- **Service Independence**: Each service owns its domain and can be developed/deployed independently
+- **Service Independence**: Each service is a separate Python module that can be deployed independently
+- **Shared Foundation**: Common utilities, models, and patterns shared across all services
 - **API-First**: All communication through well-defined REST APIs and async messaging
 - **Model-Driven**: Every service leverages specialized AI models rather than raw implementations
-- **Container-Native**: All services containerized for consistent deployment
+- **Container-Native**: Individual Dockerfiles per service with shared base layers
 - **Production-Ready**: No mocking - full implementation using real models and services
+- **DRY Principle**: Eliminate code duplication through shared modules and utilities
 
 ### Service Boundaries
+
 Services are bounded by functional domains following the video generation pipeline:
 
-```
+```text
 Script Generation → Text-to-Speech → Image Generation → Lip-Sync Animation → Video Assembly
+```
+
+### Project Structure
+
+The new modular architecture organizes all services within a single Poetry workspace:
+
+```text
+VideoGeneratorWorkflow/
+├── pyproject.toml                    # Single Poetry configuration for all dependencies
+├── src/
+│   ├── shared/                       # Common utilities and models
+│   │   ├── __init__.py
+│   │   ├── models/                   # Shared Pydantic models
+│   │   ├── utils/                    # Common utilities
+│   │   ├── config/                   # Shared configuration
+│   │   ├── health/                   # Health check utilities
+│   │   └── app_factory.py           # FastAPI app factory pattern
+│   ├── api_gateway/                  # API Gateway service module
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   ├── routes/
+│   │   └── middleware/
+│   ├── script_service/               # Script Generation service module
+│   ├── tts_service/                  # Text-to-Speech service module
+│   ├── image_service/                # Image Generation service module
+│   ├── animation_service/            # Animation service module
+│   └── video_service/                # Video Assembly service module
+├── docker/
+│   ├── docker-compose.yml           # Development environment
+│   ├── docker-compose.prod.yml     # Production environment
+│   └── dockerfiles/                 # Individual service Dockerfiles
+│       ├── api-gateway.Dockerfile
+│       ├── script-service.Dockerfile
+│       └── ...
+└── tests/                           # Comprehensive test suite
+    ├── unit/
+    ├── integration/
+    └── shared/
 ```
 
 ## Microservices Breakdown
