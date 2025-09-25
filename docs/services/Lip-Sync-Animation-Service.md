@@ -106,7 +106,7 @@ class AnimationGenerationRequest(BaseModel):
     character_metadata: Optional[CharacterMetadata] = None
     quality_preset: QualityPreset = QualityPreset.BALANCED
     output_config: OutputConfig = OutputConfig()
-    
+
 class AnimationConfig(BaseModel):
     animation_style: AnimationStyle = AnimationStyle.NATURAL
     expression_intensity: float = Field(1.0, ge=0.1, le=2.0)
@@ -288,16 +288,16 @@ class AudioAnalyzer:
         self.phoneme_extractor = PhonemeExtractor()
         self.emotion_detector = EmotionDetector()
         self.pitch_analyzer = PitchAnalyzer()
-        
+
     async def analyze_audio(self, audio_data: bytes) -> AudioAnalysis:
         """Comprehensive audio analysis for animation"""
-        
+
     async def extract_phonemes(self, audio_data: bytes) -> List[Phoneme]:
         """Extract phoneme timing and intensity"""
-        
+
     async def detect_emotions(self, audio_data: bytes) -> List[EmotionalSegment]:
         """Detect emotional segments in audio"""
-        
+
     async def analyze_speech_patterns(self, audio_data: bytes) -> SpeechPatterns:
         """Analyze speech rhythm, pauses, and emphasis"""
 
@@ -306,14 +306,14 @@ class AudioAnalysis(BaseModel):
     emotional_segments: List[EmotionalSegment]
     speech_patterns: SpeechPatterns
     audio_features: AudioFeatures
-    
+
 class Phoneme(BaseModel):
     phoneme: str
     start_time: float
     end_time: float
     intensity: float
     mouth_shape: MouthShape
-    
+
 class EmotionalSegment(BaseModel):
     emotion: EmotionalContext
     start_time: float
@@ -329,7 +329,7 @@ class AnimationEngine:
         self.lip_sync_model = LatentSyncModel()
         self.expression_model = ExpressionModel()
         self.head_pose_model = HeadPoseModel()
-        
+
     async def generate_animation(
         self,
         character_image: np.ndarray,
@@ -337,21 +337,21 @@ class AnimationEngine:
         config: AnimationConfig
     ) -> AnimationSequence:
         """Generate complete character animation"""
-        
+
     async def generate_lip_sync(
         self,
         character_image: np.ndarray,
         phonemes: List[Phoneme]
     ) -> List[Frame]:
         """Generate lip-sync animation frames"""
-        
+
     async def generate_expressions(
         self,
         base_frames: List[Frame],
         emotional_segments: List[EmotionalSegment]
     ) -> List[Frame]:
         """Add facial expressions to animation"""
-        
+
     async def generate_head_movements(
         self,
         frames: List[Frame],
@@ -367,7 +367,7 @@ class AnimationEngine:
 class LatentSyncClient:
     def __init__(self, comfyui_endpoint: str):
         self.comfyui = ComfyUIClient(comfyui_endpoint)
-        
+
     async def generate_lip_sync_animation(
         self,
         character_image: str,
@@ -375,7 +375,7 @@ class LatentSyncClient:
         quality_settings: Dict[str, Any]
     ) -> str:
         """Generate lip-sync animation using LatentSync workflow"""
-        
+
     async def create_lipsync_workflow(
         self,
         character_image: str,
@@ -390,7 +390,7 @@ class LatentSyncClient:
 class HunyuanVideoClient:
     def __init__(self, model_path: str):
         self.model = HunyuanVideoModel.load(model_path)
-        
+
     async def generate_full_body_animation(
         self,
         character_image: np.ndarray,
@@ -398,7 +398,7 @@ class HunyuanVideoClient:
         pose_sequence: List[Pose]
     ) -> np.ndarray:
         """Generate full-body character animation"""
-        
+
     async def transfer_expressions(
         self,
         source_video: np.ndarray,
@@ -418,14 +418,14 @@ class TemporalSmoother:
         smoothing_strength: float = 0.5
     ) -> List[Frame]:
         """Apply temporal smoothing to reduce jitter"""
-        
+
     def interpolate_missing_frames(
         self,
         keyframes: List[Frame],
         target_fps: int
     ) -> List[Frame]:
         """Interpolate frames for higher FPS"""
-        
+
     def stabilize_head_movement(
         self,
         frames: List[Frame]
@@ -442,13 +442,13 @@ class QualityAnalyzer:
         audio_phonemes: List[Phoneme]
     ) -> float:
         """Calculate lip-sync accuracy score"""
-        
+
     def measure_temporal_consistency(
         self,
         frames: List[Frame]
     ) -> float:
         """Measure animation smoothness and consistency"""
-        
+
     def evaluate_expression_quality(
         self,
         frames: List[Frame],
@@ -469,14 +469,14 @@ class MultiCharacterComposer:
         scene_config: SceneConfig
     ) -> SceneAnimation:
         """Compose multi-character conversation scene"""
-        
+
     def synchronize_character_interactions(
         self,
         characters: List[CharacterAnimation],
         interaction_cues: List[InteractionCue]
     ) -> List[CharacterAnimation]:
         """Synchronize character reactions and interactions"""
-        
+
     def balance_character_attention(
         self,
         scene: SceneAnimation,
@@ -495,7 +495,7 @@ class InteractionManager:
         audio_analysis: AudioAnalysis
     ) -> List[CharacterAnimation]:
         """Generate appropriate reactions for listening characters"""
-        
+
     def coordinate_turn_taking(
         self,
         characters: List[CharacterInput],
@@ -555,13 +555,13 @@ class QualityFallbackManager:
         quality_score: float
     ) -> AnimationGenerationResponse:
         """Handle low-quality generation with fallback strategies"""
-        
+
     def retry_with_different_model(
         self,
         request: AnimationGenerationRequest
     ) -> AnimationGenerationResponse:
         """Retry animation with alternative model"""
-        
+
     def apply_post_processing_enhancement(
         self,
         low_quality_frames: List[Frame]

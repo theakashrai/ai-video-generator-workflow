@@ -38,7 +38,7 @@ The Video Assembly Service is the final stage microservice responsible for compo
   - Performance: ~2-3 seconds per second of 1080p video
 
 - **RIFE (Real-Time Intermediate Flow Estimation)**: Frame interpolation
-  - Model Size: ~9MB  
+  - Model Size: ~9MB
   - Use Case: Frame rate conversion and smoothing
   - Features: 60FPS interpolation, motion compensation
   - Performance: ~1-2 seconds per second of video
@@ -155,7 +155,7 @@ class EnhancementConfig(BaseModel):
 # Enums
 class Resolution(str, Enum):
     SD_480 = "480p"
-    HD_720 = "720p" 
+    HD_720 = "720p"
     HD_1080 = "1080p"
     UHD_4K = "4k"
 
@@ -313,18 +313,18 @@ class AssetManager:
     def __init__(self):
         self.downloader = AssetDownloader()
         self.validator = AssetValidator()
-        
+
     async def load_assets(self, assets: VideoAssets) -> LoadedAssets:
         """Download and validate all required assets"""
-        
+
     async def validate_asset_compatibility(
-        self, 
+        self,
         assets: LoadedAssets
     ) -> ValidationReport:
         """Ensure all assets are compatible for composition"""
-        
+
     async def prepare_assets_for_composition(
-        self, 
+        self,
         assets: LoadedAssets,
         composition_config: CompositionConfig
     ) -> PreparedAssets:
@@ -336,14 +336,14 @@ class LoadedAssets(BaseModel):
     background: Optional[Union[ImageAsset, VideoAsset]] = None
     overlays: List[OverlayAsset] = []
     subtitles: Optional[SubtitleAsset] = None
-    
+
 class AssetValidator:
     def validate_audio_quality(self, audio: AudioAsset) -> ValidationResult:
         """Validate audio meets quality requirements"""
-        
+
     def validate_video_compatibility(
-        self, 
-        video1: VideoAsset, 
+        self,
+        video1: VideoAsset,
         video2: VideoAsset
     ) -> CompatibilityReport:
         """Check if videos can be composed together"""
@@ -358,14 +358,14 @@ class TimelineManager:
         config: CompositionConfig
     ) -> CompositionTimeline:
         """Create detailed timeline for video composition"""
-        
+
     def synchronize_audio_video(
         self,
         audio: AudioAsset,
         video: VideoAsset
     ) -> SynchronizationResult:
         """Ensure perfect audio-video synchronization"""
-        
+
     def calculate_layer_composition(
         self,
         timeline: CompositionTimeline
@@ -378,13 +378,13 @@ class LayerCompositor:
         layer_composition: LayerComposition
     ) -> ComposedVideo:
         """Compose all video layers into final video"""
-        
+
     def apply_blending_modes(
         self,
         layers: List[VideoLayer]
     ) -> ComposedLayer:
         """Apply proper blending between layers"""
-        
+
     def handle_transparency_and_masks(
         self,
         layers: List[VideoLayer]
@@ -399,21 +399,21 @@ class EffectsProcessor:
         self.color_grader = ColorGrader()
         self.transition_engine = TransitionEngine()
         self.filter_engine = FilterEngine()
-        
+
     async def apply_trending_effects(
         self,
         video: ComposedVideo,
         character_type: CharacterType
     ) -> EnhancedVideo:
         """Apply current trending social media effects"""
-        
+
     async def apply_color_grading(
         self,
         video: ComposedVideo,
         grading_preset: ColorGradingPreset
     ) -> ColorGradedVideo:
         """Apply professional color grading"""
-        
+
     async def add_text_overlays(
         self,
         video: ComposedVideo,
@@ -423,13 +423,13 @@ class EffectsProcessor:
 
 class TrendingEffects:
     """Library of current trending video effects"""
-    
+
     def apply_zoom_effect(self, video: np.ndarray) -> np.ndarray:
         """Apply viral zoom-in effect"""
-        
+
     def apply_glitch_effect(self, video: np.ndarray) -> np.ndarray:
         """Apply glitch transition effect"""
-        
+
     def apply_shake_effect(self, video: np.ndarray) -> np.ndarray:
         """Apply camera shake effect for emphasis"""
 ```
@@ -443,21 +443,21 @@ class QualityEnhancer:
         self.upscaler = RealESRGANClient()
         self.denoiser = VideoDenoiser()
         self.color_enhancer = ColorEnhancer()
-        
+
     async def enhance_video_quality(
         self,
         video: np.ndarray,
         enhancement_config: EnhancementConfig
     ) -> EnhancedVideo:
         """Comprehensive video quality enhancement"""
-        
+
     async def upscale_video(
         self,
         video: np.ndarray,
         upscale_factor: float
     ) -> np.ndarray:
         """AI-powered video upscaling"""
-        
+
     async def denoise_video(
         self,
         video: np.ndarray,
@@ -468,14 +468,14 @@ class QualityEnhancer:
 class RealESRGANClient:
     def __init__(self, model_path: str):
         self.model = RealESRGANModel.load(model_path)
-        
+
     async def upscale_frames(
         self,
         frames: List[np.ndarray],
         scale_factor: float = 2.0
     ) -> List[np.ndarray]:
         """Upscale video frames using Real-ESRGAN"""
-        
+
     async def batch_process_video(
         self,
         video_path: str,
@@ -490,14 +490,14 @@ class RealESRGANClient:
 class RIFEClient:
     def __init__(self, model_path: str):
         self.model = RIFEModel.load(model_path)
-        
+
     async def interpolate_frames(
         self,
         video: np.ndarray,
         target_fps: int
     ) -> np.ndarray:
         """Interpolate frames to increase FPS"""
-        
+
     async def smooth_motion(
         self,
         video: np.ndarray,
@@ -518,13 +518,13 @@ class CodecManager:
         quality_requirements: QualityRequirements
     ) -> CodecConfig:
         """Select best codec for specific requirements"""
-        
+
     def get_platform_requirements(
         self,
         platform: Platform
     ) -> PlatformRequirements:
         """Get encoding requirements for platform"""
-        
+
     def calculate_optimal_bitrate(
         self,
         resolution: Tuple[int, int],
@@ -537,7 +537,7 @@ class EncoderService:
     def __init__(self):
         self.ffmpeg = FFmpegClient()
         self.gpu_encoder = GPUEncoder()
-        
+
     async def encode_video(
         self,
         input_video: str,
@@ -545,7 +545,7 @@ class EncoderService:
         output_path: str
     ) -> EncodingResult:
         """Encode video with specified configuration"""
-        
+
     async def optimize_for_streaming(
         self,
         video_path: str,
@@ -565,7 +565,7 @@ PLATFORM_SPECIFICATIONS = {
         "codec": "h264",
         "audio_codec": "aac"
     },
-    
+
     "instagram_reels": {
         "aspect_ratio": "9:16",
         "max_duration": 90,
@@ -574,7 +574,7 @@ PLATFORM_SPECIFICATIONS = {
         "codec": "h264",
         "audio_codec": "aac"
     },
-    
+
     "youtube_shorts": {
         "aspect_ratio": "9:16",
         "max_duration": 60,
@@ -583,7 +583,7 @@ PLATFORM_SPECIFICATIONS = {
         "codec": "h264",
         "audio_codec": "aac"
     },
-    
+
     "twitter": {
         "aspect_ratio": ["16:9", "1:1", "9:16"],
         "max_duration": 140,
@@ -601,7 +601,7 @@ class PlatformOptimizer:
         platform: Platform
     ) -> OptimizedVideo:
         """Optimize video for specific platform requirements"""
-        
+
     def generate_platform_variations(
         self,
         source_video: ComposedVideo,
@@ -644,14 +644,14 @@ class VideoQualityValidator:
         quality_requirements: QualityRequirements
     ) -> QualityReport:
         """Comprehensive video quality validation"""
-        
+
     def check_audio_sync(
         self,
         video_path: str,
         original_audio_path: str
     ) -> SyncReport:
         """Validate audio-video synchronization"""
-        
+
     def measure_compression_artifacts(
         self,
         video_path: str
@@ -677,13 +677,13 @@ class ProcessingErrorHandler:
         error: Exception
     ) -> VideoAssemblyResponse:
         """Handle composition failures with fallback strategies"""
-        
+
     def retry_with_lower_quality(
         self,
         request: VideoAssemblyRequest
     ) -> VideoAssemblyResponse:
         """Retry with reduced quality settings"""
-        
+
     def partial_composition_recovery(
         self,
         failed_assets: List[str],

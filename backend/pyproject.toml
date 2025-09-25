@@ -1,0 +1,270 @@
+[project]
+name = "ai-video-generator"
+version = "0.1.0"
+description = "AI Video Generation System with Microservices Architecture"
+authors = [
+    {name = "Akash Rai", email = "akash@example.com"}
+]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["ai", "video", "generation", "microservices", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+# Main runtime dependencies
+dependencies = [
+    "fastapi>=0.104.1,<0.105.0",
+    "uvicorn[standard]>=0.24.0,<0.25.0",
+    "pydantic>=2.5.0,<3.0.0",
+    "pydantic-settings>=2.1.0,<3.0.0",
+    "redis>=5.0.1,<6.0.0",
+    # "asyncpg>=0.29.0,<0.30.0",  # Optional - builds have issues on some systems
+    "sqlalchemy[asyncio]>=2.0.23,<3.0.0",
+    "aiofiles>=23.2.1,<24.0.0",
+    "httpx>=0.25.2,<0.26.0",
+    "python-multipart>=0.0.6,<0.1.0",
+    "python-jose[cryptography]>=3.3.0,<4.0.0",
+    "passlib[bcrypt]>=1.7.4,<2.0.0",
+    "asyncpg (>=0.30.0,<0.31.0)",
+]
+
+# Optional dependencies for specific features
+[project.optional-dependencies]
+ai-models = [
+    "torch>=2.1.0,<3.0.0",
+    "transformers>=4.35.0,<5.0.0",
+    "diffusers>=0.24.0,<0.25.0",
+    "librosa>=0.10.1,<0.11.0",
+    "soundfile>=0.12.1,<0.13.0",
+]
+video-processing = [
+    "opencv-python>=4.8.1,<5.0.0",
+    "moviepy>=1.0.3,<2.0.0",
+    "pillow>=10.1.0,<11.0.0",
+]
+development = [
+    "pytest>=7.4.3,<8.0.0",
+    "pytest-asyncio>=0.21.1,<0.22.0",
+    "pytest-cov>=4.1.0,<5.0.0",
+    "black>=23.11.0,<24.0.0",
+    "ruff>=0.1.6,<0.2.0",
+    "mypy>=1.7.1,<2.0.0",
+    "pre-commit>=3.6.0,<4.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/akashrai/ai-video-generator"
+Repository = "https://github.com/akashrai/ai-video-generator"
+Documentation = "https://ai-video-generator.readthedocs.io"
+"Bug Tracker" = "https://github.com/akashrai/ai-video-generator/issues"
+
+# Console scripts for services
+[project.scripts]
+start-api-gateway = "src.api_gateway.main:main"
+start-script-service = "src.script_service.main:main"
+start-tts-service = "src.tts_service.main:main"
+start-image-service = "src.image_service.main:main"
+start-animation-service = "src.animation_service.main:main"
+start-video-service = "src.video_service.main:main"
+
+[tool.poetry]
+# Package discovery configuration
+packages = [
+    # Include all service modules from src
+    {include = "src"},
+]
+
+# Include additional files in builds
+include = [
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "docs/**/*.md",
+    "docker/**/*",
+    "scripts/**/*",
+]
+
+# Exclude development files from builds
+exclude = [
+    "tests/**/*",
+    "*.pyc",
+    "*.pyo",
+    "*.pyd",
+    "__pycache__",
+    ".git",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "*.log",
+]
+
+# Poetry-specific dependency management (for locking)
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+# Import dependencies from project.dependencies
+fastapi = "^0.104.1"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+pydantic = "^2.5.0"
+pydantic-settings = "^2.1.0"
+redis = "^5.0.1"
+# asyncpg = "^0.29.0"  # Optional - builds have issues on some systems
+sqlalchemy = {extras = ["asyncio"], version = "^2.0.23"}
+aiofiles = "^23.2.1"
+httpx = "^0.25.2"
+python-multipart = "^0.0.6"
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+
+# Development dependencies
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+pytest-cov = "^4.1.0"
+black = "^23.11.0"
+ruff = "^0.1.6"
+mypy = "^1.7.1"
+pre-commit = "^3.6.0"
+
+# AI/ML dependencies group
+types-redis = "^4.6.0.20241004"
+[tool.poetry.group.ai]
+optional = true
+[tool.poetry.group.ai.dependencies]
+torch = "^2.1.0"
+transformers = "^4.35.0"
+diffusers = "^0.24.0"
+librosa = "^0.10.1"
+soundfile = "^0.12.1"
+
+# Video processing dependencies group
+[tool.poetry.group.video]
+optional = true
+[tool.poetry.group.video.dependencies]
+opencv-python = "^4.8.1"
+moviepy = "^1.0.3"
+pillow = "^10.1.0"
+
+# Production dependencies group
+[tool.poetry.group.prod]
+optional = true
+[tool.poetry.group.prod.dependencies]
+gunicorn = "^21.2.0"
+prometheus-client = "^0.19.0"
+sentry-sdk = {extras = ["fastapi"], version = "^1.38.0"}
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+# Tool configurations
+[tool.black]
+line-length = 88
+target-version = ['py311']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+    \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+'''
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+select = [
+    "E",  # pycodestyle errors
+    "W",  # pycodestyle warnings
+    "F",  # pyflakes
+    "I",  # isort
+    "B",  # flake8-bugbear
+    "C4", # flake8-comprehensions
+    "UP", # pyupgrade
+]
+ignore = [
+    "E501",  # line too long, handled by black
+    "B008",  # do not perform function calls in argument defaults
+    "C901",  # too complex
+]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "redis.*",
+    "redis.asyncio.*",
+    "uvicorn.*",
+    "librosa.*",
+    "soundfile.*",
+    "cv2.*",
+    "moviepy.*",
+    "PIL.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q --strict-markers --strict-config"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/migrations/*",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]

@@ -148,7 +148,7 @@ class CharacterType(str, Enum):
 
 class AgeCategory(str, Enum):
     INFANT = "infant"          # 0-2 years
-    TODDLER = "toddler"        # 2-4 years  
+    TODDLER = "toddler"        # 2-4 years
     CHILD = "child"            # 4-12 years
     TEENAGER = "teenager"      # 12-18 years
     YOUNG_ADULT = "young_adult" # 18-30 years
@@ -290,20 +290,20 @@ class ComfyUIClient:
     def __init__(self, base_url: str = "http://comfyui:8188"):
         self.base_url = base_url
         self.client = httpx.AsyncClient()
-        
+
     async def execute_workflow(
-        self, 
+        self,
         workflow_data: Dict[str, Any],
         prompt_inputs: Dict[str, Any]
     ) -> WorkflowResult:
         """Execute ComfyUI workflow with parameters"""
-        
+
     async def get_workflow_status(self, workflow_id: str) -> WorkflowStatus:
         """Check workflow execution status"""
-        
+
     async def get_workflow_output(self, workflow_id: str) -> List[str]:
         """Retrieve workflow output images"""
-        
+
     async def upload_image(self, image_data: bytes, filename: str) -> str:
         """Upload image for workflow processing"""
 ```
@@ -319,15 +319,15 @@ CHARACTER_WORKFLOWS = {
         "cfg": 7.5,
         "sampler": "DPM++ 2M Karras"
     },
-    
+
     "animal_anthropomorphic": {
-        "checkpoint": "sd15_furry.safetensors", 
+        "checkpoint": "sd15_furry.safetensors",
         "loras": ["anthropomorphic_animals.safetensors", "business_attire.safetensors"],
         "steps": 30,
         "cfg": 8.0,
         "sampler": "Euler a"
     },
-    
+
     "character_consistent": {
         "checkpoint": "sdxl_base.safetensors",
         "controlnet": "ip_adapter_face",
@@ -343,20 +343,20 @@ CHARACTER_WORKFLOWS = {
 ```python
 class WorkflowGenerator:
     def generate_character_workflow(
-        self, 
+        self,
         request: ImageGenerationRequest
     ) -> Dict[str, Any]:
         """Generate optimized ComfyUI workflow for character request"""
-        
+
     def optimize_for_consistency(
-        self, 
+        self,
         base_workflow: Dict[str, Any],
         reference_image: str
     ) -> Dict[str, Any]:
         """Modify workflow for character consistency"""
-        
+
     def add_style_transfer_nodes(
-        self, 
+        self,
         workflow: Dict[str, Any],
         style_config: StyleConfig
     ) -> Dict[str, Any]:
@@ -371,20 +371,20 @@ class CharacterConsistencyManager:
     def __init__(self):
         self.face_encoder = FaceEncoderModel()
         self.feature_extractor = FeatureExtractor()
-        
+
     async def extract_character_features(
-        self, 
+        self,
         image: np.ndarray
     ) -> CharacterFeatures:
         """Extract consistent features from character image"""
-        
+
     async def calculate_consistency_score(
-        self, 
+        self,
         reference_features: CharacterFeatures,
         generated_features: CharacterFeatures
     ) -> float:
         """Calculate how consistent generated character is with reference"""
-        
+
     async def generate_consistent_character(
         self,
         prompt: str,
@@ -403,14 +403,14 @@ class CharacterFeatures(BaseModel):
     clothing_features: Dict[str, Any]
     pose_features: Dict[str, float]
     style_features: Dict[str, Any]
-    
+
 class FeatureExtractor:
     def extract_facial_features(self, image: np.ndarray) -> Dict[str, float]:
         """Extract facial structure and features"""
-        
+
     def extract_color_palette(self, image: np.ndarray) -> List[str]:
         """Extract dominant colors from image"""
-        
+
     def extract_clothing_features(self, image: np.ndarray) -> Dict[str, Any]:
         """Identify clothing style and details"""
 ```
@@ -422,10 +422,10 @@ class FeatureExtractor:
 class ImagePreprocessor:
     def prepare_input_image(self, image: bytes) -> np.ndarray:
         """Prepare uploaded image for processing"""
-        
+
     def enhance_input_quality(self, image: np.ndarray) -> np.ndarray:
         """Enhance input image quality"""
-        
+
     def extract_pose_information(self, image: np.ndarray) -> PoseData:
         """Extract pose data for ControlNet"""
 ```
@@ -434,24 +434,24 @@ class ImagePreprocessor:
 ```python
 class ImagePostprocessor:
     def upscale_image(
-        self, 
+        self,
         image: np.ndarray,
         target_resolution: Tuple[int, int]
     ) -> np.ndarray:
         """AI-enhanced image upscaling"""
-        
+
     def apply_final_touches(
-        self, 
+        self,
         image: np.ndarray,
         character_type: CharacterType
     ) -> np.ndarray:
         """Apply character-specific final processing"""
-        
+
     def optimize_for_video(self, image: np.ndarray) -> np.ndarray:
         """Optimize image for video composition"""
-        
+
     def generate_variations(
-        self, 
+        self,
         base_image: np.ndarray,
         variation_count: int
     ) -> List[np.ndarray]:
@@ -488,15 +488,15 @@ class ModelManager:
     def __init__(self):
         self.loaded_models = {}
         self.model_cache_size = 3  # Keep 3 models in memory
-        
+
     async def load_model(self, model_name: str) -> bool:
         """Load diffusion model into memory"""
-        
+
     async def unload_least_used_model(self) -> None:
         """Free memory by unloading unused models"""
-        
+
     async def get_optimal_model(
-        self, 
+        self,
         request: ImageGenerationRequest
     ) -> str:
         """Select best model for generation request"""
@@ -507,15 +507,15 @@ class ModelManager:
 class LoRAManager:
     def list_available_loras(self) -> List[LoRAInfo]:
         """List available LoRA models"""
-        
+
     def select_loras_for_character(
-        self, 
+        self,
         character_type: CharacterType
     ) -> List[str]:
         """Select appropriate LoRAs for character type"""
-        
+
     def combine_loras(
-        self, 
+        self,
         loras: List[str],
         weights: List[float]
     ) -> LoRACombination:
@@ -529,12 +529,12 @@ class LoRAManager:
 class ImageQualityValidator:
     def validate_generation_quality(self, image: np.ndarray) -> QualityReport:
         """Validate generated image meets quality standards"""
-        
+
     def check_content_appropriateness(self, image: np.ndarray) -> bool:
         """Check image content is appropriate and safe"""
-        
+
     def verify_character_consistency(
-        self, 
+        self,
         generated: np.ndarray,
         reference: np.ndarray
     ) -> float:
@@ -545,14 +545,14 @@ class ImageQualityValidator:
 ```python
 class GenerationErrorHandler:
     def handle_generation_failure(
-        self, 
+        self,
         request: ImageGenerationRequest,
         error: Exception
     ) -> ImageGenerationResponse:
         """Handle generation failures with fallback strategies"""
-        
+
     def retry_with_fallback_model(
-        self, 
+        self,
         request: ImageGenerationRequest
     ) -> ImageGenerationResponse:
         """Retry generation with simpler/faster model"""

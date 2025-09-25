@@ -31,7 +31,7 @@ The Script Generation Service is a specialized microservice responsible for conv
   - Performance: ~2-5 seconds generation time
 
 - **Mistral-Nemo-12B**: Complex reasoning and creative tasks
-  - Model Size: ~7.2GB  
+  - Model Size: ~7.2GB
   - Use Case: Advanced creative writing and complex scenarios
   - Performance: ~3-8 seconds generation time
 
@@ -200,35 +200,35 @@ VIRAL_CONTENT_PROMPTS = {
     "baby_politician": """
     You are a highly intelligent baby who has strong opinions about {topic}.
     Generate a passionate rant as if you're a baby politician giving a speech.
-    
+
     Style Guidelines:
     - Use simple vocabulary but complex ideas
     - Show righteous indignation about the topic
     - Include baby-like reactions and gestures
     - Make it entertaining and shareable
     - Target duration: {duration} seconds
-    
+
     Topic: {user_prompt}
     Character traits: {personality_traits}
-    
+
     Generate the script:
     """,
-    
+
     "animal_ceo": """
     You are a {animal_type} who is the CEO of a major corporation.
     Create a boardroom presentation script about {topic}.
-    
+
     Style Guidelines:
     - Blend animal behaviors with corporate speak
     - Include species-specific mannerisms
     - Make it absurd but believable
     - Focus on viral potential
     - Target duration: {duration} seconds
-    
+
     Topic: {user_prompt}
     Animal: {animal_type}
     Personality: {personality_traits}
-    
+
     Generate the script:
     """
 }
@@ -263,22 +263,22 @@ class OllamaClient:
     def __init__(self, base_url: str = "http://ollama:11434"):
         self.base_url = base_url
         self.client = httpx.AsyncClient()
-    
+
     async def generate_script(
-        self, 
-        prompt: str, 
+        self,
+        prompt: str,
         model: str = "llama3.1:8b",
         temperature: float = 0.7,
         max_tokens: int = 500
     ) -> GenerationResult:
         """Generate script using Ollama API"""
-        
+
     async def list_models(self) -> List[str]:
         """List available models in Ollama"""
-        
+
     async def load_model(self, model_name: str) -> bool:
         """Load model into memory"""
-        
+
     async def get_model_info(self, model_name: str) -> ModelInfo:
         """Get model information and status"""
 ```
@@ -300,7 +300,7 @@ class ModelSelector:
 
 ### Response Time Targets
 - **Simple Scripts** (≤30 seconds): < 3 seconds generation
-- **Complex Scripts** (30-120 seconds): < 8 seconds generation  
+- **Complex Scripts** (30-120 seconds): < 8 seconds generation
 - **Batch Requests**: < 15 seconds for 5 variations
 - **Model Loading**: < 30 seconds for cold start
 
@@ -393,7 +393,7 @@ class InvalidPromptError(ScriptGenerationError):
 
 ### MVP Exclusions (Future Phases)
 - Advanced personality traits
-- Multi-language support  
+- Multi-language support
 - Voice cloning integration
 - Complex content templates
 - Batch processing

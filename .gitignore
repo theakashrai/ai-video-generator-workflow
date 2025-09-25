@@ -374,7 +374,6 @@ temp/
 venv
 
 # Model cache directories
-models/
 cache/
 *.model
 *.bin

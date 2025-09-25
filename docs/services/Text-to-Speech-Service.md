@@ -194,7 +194,7 @@ Response: TTSGenerationResponse
 
 # Batch TTS generation
 POST /generate/batch
-Request: List[TTSGenerationRequest] 
+Request: List[TTSGenerationRequest]
 Response: List[TTSGenerationResponse]
 
 # Stream TTS generation (real-time)
@@ -258,7 +258,7 @@ class MeloTTSClient:
     def __init__(self, model_path: str, device: str = "cuda"):
         self.model = MeloTTSModel.load(model_path)
         self.device = device
-        
+
     async def synthesize(
         self,
         text: str,
@@ -269,10 +269,10 @@ class MeloTTSClient:
         noise_scale_w: float = 0.8
     ) -> np.ndarray:
         """Generate speech using MeloTTS"""
-        
+
     async def get_available_speakers(self, language: str) -> List[str]:
         """Get available speaker IDs for language"""
-        
+
     def preprocess_text(self, text: str, language: str) -> str:
         """Preprocess text for optimal synthesis"""
 ```
@@ -282,7 +282,7 @@ class MeloTTSClient:
 class FishSpeechClient:
     def __init__(self, model_path: str):
         self.model = FishSpeechModel.load(model_path)
-        
+
     async def clone_voice(
         self,
         reference_audio: bytes,
@@ -290,7 +290,7 @@ class FishSpeechClient:
         steps: int = 100
     ) -> VoiceEmbedding:
         """Clone voice from reference audio"""
-        
+
     async def synthesize_with_voice(
         self,
         text: str,
@@ -298,7 +298,7 @@ class FishSpeechClient:
         emotion: str = "neutral"
     ) -> np.ndarray:
         """Generate speech with cloned voice"""
-        
+
     def extract_voice_features(self, audio: np.ndarray) -> VoiceFeatures:
         """Extract voice characteristics from audio"""
 ```
@@ -314,15 +314,15 @@ CHARACTER_VOICES = {
         "vocal_fry": True,
         "lisp_probability": 0.3
     },
-    
+
     "animal_ceo": {
-        "base_voice": "adult_male_02", 
+        "base_voice": "adult_male_02",
         "animal_sounds": True,
         "sound_mixing": 0.15,  # 15% animal sounds
         "pitch_variation": 1.5,  # More varied pitch
         "authoritative_tone": True
     },
-    
+
     "confused_child": {
         "base_voice": "child_female_01",
         "uncertainty_markers": True,
@@ -339,10 +339,10 @@ CHARACTER_VOICES = {
 class AudioPreprocessor:
     def normalize_input_audio(self, audio: np.ndarray) -> np.ndarray:
         """Normalize audio levels and remove noise"""
-        
+
     def extract_speech_segments(self, audio: np.ndarray) -> List[AudioSegment]:
         """Extract clean speech segments from audio"""
-        
+
     def enhance_audio_quality(self, audio: np.ndarray) -> np.ndarray:
         """Apply audio enhancement filters"""
 ```
@@ -351,22 +351,22 @@ class AudioPreprocessor:
 ```python
 class AudioPostprocessor:
     def apply_character_effects(
-        self, 
-        audio: np.ndarray, 
+        self,
+        audio: np.ndarray,
         character_type: CharacterType
     ) -> np.ndarray:
         """Apply character-specific audio effects"""
-        
+
     def optimize_for_lipsync(self, audio: np.ndarray) -> np.ndarray:
         """Optimize audio for facial animation synchronization"""
-        
+
     def add_emotional_coloring(
-        self, 
-        audio: np.ndarray, 
+        self,
+        audio: np.ndarray,
         emotion: EmotionalContext
     ) -> np.ndarray:
         """Apply emotional characteristics to speech"""
-        
+
     def normalize_output_levels(self, audio: np.ndarray) -> np.ndarray:
         """Normalize final audio levels"""
 ```
@@ -405,7 +405,7 @@ class BabyVoiceProcessor:
         # Formant shifting to simulate smaller vocal tract
         # Add vocal characteristics (breathiness, slight lisp)
         # Adjust speech timing and rhythm
-        
+
     def add_child_speech_patterns(self, audio: np.ndarray) -> np.ndarray:
         """Add natural child speech patterns"""
         # Occasional mispronunciations
@@ -417,18 +417,18 @@ class BabyVoiceProcessor:
 ```python
 class AnimalVoiceProcessor:
     def create_animal_hybrid_voice(
-        self, 
-        base_audio: np.ndarray, 
+        self,
+        base_audio: np.ndarray,
         animal_type: str
     ) -> np.ndarray:
         """Create hybrid human-animal voice"""
         # Mix in characteristic animal sounds
         # Adjust pitch patterns to match animal vocalizations
         # Add species-specific vocal characteristics
-        
+
     def apply_animal_speech_patterns(
-        self, 
-        audio: np.ndarray, 
+        self,
+        audio: np.ndarray,
         animal_type: str
     ) -> np.ndarray:
         """Apply animal-specific speech patterns"""

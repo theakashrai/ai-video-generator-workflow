@@ -5,7 +5,7 @@ A self-hosted AI video generation pipeline that creates viral-style content feat
 ## 🎯 Features
 
 - **Complete Local Pipeline**: Generate videos offline using self-hosted AI models
-- **Multiple Character Types**: Babies, animals, celebrities, and cartoon characters  
+- **Multiple Character Types**: Babies, animals, celebrities, and cartoon characters
 - **Advanced Voice Synthesis**: Baby voices, celebrity impersonations, and emotional variations
 - **Professional Lip-Sync**: Natural facial animation synchronized with audio
 - **Template System**: Pre-built viral content templates
@@ -88,7 +88,7 @@ npm run dev
 ### AI Models
 The system automatically downloads required models:
 - **LLM**: Llama 3.1-8B (4.6GB)
-- **TTS**: MeloTTS (500MB) 
+- **TTS**: MeloTTS (500MB)
 - **Image**: Stable Diffusion v1.5 (4GB)
 - **Animation**: LatentSync (3.2GB)
 
@@ -113,7 +113,7 @@ The repository includes complete VS Code configuration:
 cd backend
 python src/main.py  # Start dev server with hot reload
 
-# Frontend development  
+# Frontend development
 cd frontend
 npm run dev  # Start with hot reload
 
@@ -131,7 +131,7 @@ cd frontend && npm run format
 ### Basic Video Generation
 
 1. **Choose Character Type**: Select from baby humans, animals, celebrities, or cartoon characters
-2. **Write Script**: Create engaging prompt or use trending templates  
+2. **Write Script**: Create engaging prompt or use trending templates
 3. **Configure Voice**: Select voice style matching your character
 4. **Generate Video**: Watch real-time progress as AI creates your video
 5. **Download & Share**: Get your viral-ready MP4 file
@@ -139,7 +139,7 @@ cd frontend && npm run format
 ### Advanced Features
 
 - **Custom Characters**: Upload reference images for personalized avatars
-- **Voice Cloning**: Use sample audio for custom voice generation  
+- **Voice Cloning**: Use sample audio for custom voice generation
 - **Batch Processing**: Generate multiple variations simultaneously
 - **Template Creation**: Save successful configurations for reuse
 
@@ -204,7 +204,7 @@ npm run build
 
 ### Generation Times (RTX 4070)
 - **Script Generation**: ~10 seconds
-- **Audio Synthesis**: ~15 seconds  
+- **Audio Synthesis**: ~15 seconds
 - **Image Generation**: ~30 seconds
 - **Lip-Sync Animation**: ~60 seconds
 - **Video Rendering**: ~20 seconds
@@ -239,7 +239,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ## 📞 Support
 
 - **Documentation**: [docs/](docs/)
-- **Issues**: [GitHub Issues](https://github.com/yourusername/ai-video-generation-workflow/issues)  
+- **Issues**: [GitHub Issues](https://github.com/yourusername/ai-video-generation-workflow/issues)
 - **Discussions**: [GitHub Discussions](https://github.com/yourusername/ai-video-generation-workflow/discussions)
 
 ---

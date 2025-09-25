@@ -113,7 +113,7 @@ class VideoGenerationWorkflowRequest(BaseModel):
     style_config: StyleConfig = StyleConfig()
     output_config: OutputConfig = OutputConfig()
     workflow_options: WorkflowOptions = WorkflowOptions()
-    
+
 class WorkflowOptions(BaseModel):
     priority: Priority = Priority.NORMAL
     quality_preset: QualityPreset = QualityPreset.BALANCED
@@ -127,7 +127,7 @@ class BatchGenerationRequest(BaseModel):
     base_request: VideoGenerationWorkflowRequest
     variations: List[GenerationVariation]
     batch_config: BatchConfig = BatchConfig()
-    
+
 class GenerationVariation(BaseModel):
     variation_id: str
     parameter_overrides: Dict[str, Any]
@@ -187,7 +187,7 @@ class ServiceHealthStatus(BaseModel):
     response_time: float  # milliseconds
     last_check: datetime
     error_message: Optional[str] = None
-    
+
 class SystemHealthResponse(BaseModel):
     overall_status: HealthStatus
     services: List[ServiceHealthStatus]
@@ -308,20 +308,20 @@ class WorkflowOrchestrator:
         self.service_registry = ServiceRegistry()
         self.queue_manager = QueueManager()
         self.circuit_breaker = CircuitBreaker()
-        
+
     async def execute_video_generation_workflow(
         self,
         request: VideoGenerationWorkflowRequest
     ) -> WorkflowResponse:
         """Execute complete video generation workflow"""
-        
+
     async def coordinate_workflow_steps(
         self,
         workflow: Workflow,
         context: WorkflowContext
     ) -> WorkflowResult:
         """Coordinate execution of workflow steps"""
-        
+
     async def handle_step_failure(
         self,
         failed_step: WorkflowStep,
@@ -332,7 +332,7 @@ class WorkflowOrchestrator:
 
 class WorkflowDefinition:
     """Standard video generation workflow definition"""
-    
+
     STEPS = [
         WorkflowStep(
             name="script_generation",
@@ -343,7 +343,7 @@ class WorkflowDefinition:
         ),
         WorkflowStep(
             name="text_to_speech",
-            service="tts-service", 
+            service="tts-service",
             endpoint="/generate",
             timeout=60,
             retry_count=2,
@@ -384,7 +384,7 @@ class ServiceClient:
         self.base_url = self.discover_service_url(service_name)
         self.client = httpx.AsyncClient()
         self.circuit_breaker = CircuitBreaker()
-        
+
     async def make_request(
         self,
         endpoint: str,
@@ -392,10 +392,10 @@ class ServiceClient:
         timeout: int = 30
     ) -> ServiceResponse:
         """Make request to microservice with circuit breaker"""
-        
+
     async def discover_service_url(self, service_name: str) -> str:
         """Discover service URL through service registry"""
-        
+
     async def health_check(self) -> HealthStatus:
         """Check service health status"""
 
@@ -403,13 +403,13 @@ class LoadBalancer:
     def __init__(self):
         self.service_instances = {}
         self.load_balancing_strategy = RoundRobinStrategy()
-        
+
     async def get_service_instance(
         self,
         service_name: str
     ) -> ServiceInstance:
         """Get optimal service instance using load balancing"""
-        
+
     async def update_service_health(
         self,
         service_name: str,
@@ -427,17 +427,17 @@ class JWTHandler:
     def __init__(self, secret_key: str):
         self.secret_key = secret_key
         self.algorithm = "HS256"
-        
+
     def create_access_token(
         self,
         user_data: UserData,
         expires_delta: Optional[timedelta] = None
     ) -> str:
         """Create JWT access token"""
-        
+
     def verify_token(self, token: str) -> TokenPayload:
         """Verify and decode JWT token"""
-        
+
     def refresh_token(self, refresh_token: str) -> str:
         """Generate new access token from refresh token"""
 
@@ -445,13 +445,13 @@ class AuthenticationService:
     def __init__(self):
         self.jwt_handler = JWTHandler(settings.SECRET_KEY)
         self.user_store = UserStore()
-        
+
     async def authenticate_user(
         self,
         credentials: AuthenticationRequest
     ) -> AuthenticationResult:
         """Authenticate user credentials"""
-        
+
     async def authorize_request(
         self,
         token: str,
@@ -465,7 +465,7 @@ class AuthenticationService:
 class RateLimiter:
     def __init__(self, redis_client: Redis):
         self.redis = redis_client
-        
+
     async def check_rate_limit(
         self,
         user_id: str,
@@ -473,14 +473,14 @@ class RateLimiter:
         limit_config: RateLimitConfig
     ) -> RateLimitResult:
         """Check if request is within rate limits"""
-        
+
     async def increment_usage(
         self,
         user_id: str,
         endpoint: str
     ) -> None:
         """Increment usage counter for user/endpoint"""
-        
+
     async def get_usage_stats(
         self,
         user_id: str,
@@ -513,7 +513,7 @@ RATE_LIMITS = {
 class MetricsCollector:
     def __init__(self):
         self.prometheus_client = PrometheusClient()
-        
+
     async def record_request_metrics(
         self,
         endpoint: str,
@@ -522,7 +522,7 @@ class MetricsCollector:
         response_time: float
     ) -> None:
         """Record API request metrics"""
-        
+
     async def record_workflow_metrics(
         self,
         workflow_type: str,
@@ -531,7 +531,7 @@ class MetricsCollector:
         success: bool
     ) -> None:
         """Record workflow execution metrics"""
-        
+
     async def record_service_metrics(
         self,
         service_name: str,
@@ -544,21 +544,21 @@ class MetricsCollector:
 class AnalyticsService:
     def __init__(self):
         self.metrics_store = MetricsStore()
-        
+
     async def generate_usage_report(
         self,
         time_period: TimePeriod,
         user_id: Optional[str] = None
     ) -> UsageReport:
         """Generate usage analytics report"""
-        
+
     async def analyze_workflow_performance(
         self,
         workflow_type: str,
         time_period: TimePeriod
     ) -> PerformanceReport:
         """Analyze workflow performance trends"""
-        
+
     async def detect_anomalies(
         self,
         metrics: List[Metric],
@@ -573,17 +573,17 @@ class HealthMonitor:
     def __init__(self):
         self.service_registry = ServiceRegistry()
         self.alert_manager = AlertManager()
-        
+
     async def check_all_services(self) -> SystemHealthStatus:
         """Check health of all registered services"""
-        
+
     async def monitor_service_health(
         self,
         service_name: str,
         check_interval: int = 30
     ) -> None:
         """Continuously monitor service health"""
-        
+
     async def handle_service_failure(
         self,
         service_name: str,
@@ -612,13 +612,13 @@ class CircuitBreaker:
         self.failure_count = 0
         self.last_failure_time = None
         self.state = CircuitState.CLOSED
-        
+
     async def call(self, func: Callable, *args, **kwargs) -> Any:
         """Execute function with circuit breaker protection"""
-        
+
     def record_success(self) -> None:
         """Record successful operation"""
-        
+
     def record_failure(self) -> None:
         """Record failed operation"""
 ```
@@ -628,7 +628,7 @@ class CircuitBreaker:
 class RetryHandler:
     def __init__(self):
         self.backoff_strategy = ExponentialBackoff()
-        
+
     async def retry_with_backoff(
         self,
         func: Callable,
@@ -636,7 +636,7 @@ class RetryHandler:
         exceptions: Tuple[Exception, ...] = (Exception,)
     ) -> Any:
         """Retry function with exponential backoff"""
-        
+
     def should_retry(
         self,
         exception: Exception,
@@ -662,7 +662,7 @@ class SecurityMiddleware:
 class CORSMiddleware:
     def __init__(self, allowed_origins: List[str]):
         self.allowed_origins = allowed_origins
-        
+
     async def __call__(self, request: Request, call_next):
         """Handle CORS for cross-origin requests"""
         pass
@@ -673,10 +673,10 @@ class CORSMiddleware:
 class EncryptionService:
     def __init__(self, encryption_key: str):
         self.fernet = Fernet(encryption_key.encode())
-        
+
     def encrypt_sensitive_data(self, data: str) -> str:
         """Encrypt sensitive data"""
-        
+
     def decrypt_sensitive_data(self, encrypted_data: str) -> str:
         """Decrypt sensitive data"""
 ```
